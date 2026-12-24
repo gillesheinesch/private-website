@@ -1,8 +1,7 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
@@ -27,7 +26,7 @@ export default function Header() {
 
     const closeMenu = useCallback(() => setOpen(false), []);
 
-    // Close on escape key
+    // Close the mobile menu on Escape
     useEffect(() => {
         const handleEscape = (e: KeyboardEvent) => {
             if (e.key === "Escape") closeMenu();
@@ -36,30 +35,13 @@ export default function Header() {
         return () => window.removeEventListener("keydown", handleEscape);
     }, [closeMenu]);
 
-    // Prevent body scroll when mobile menu open
-    useEffect(() => {
-        if (open) {
-            document.body.style.overflow = "hidden";
-        } else {
-            document.body.style.overflow = "";
-        }
-        return () => {
-            document.body.style.overflow = "";
-        };
-    }, [open]);
-
     return (
-        <header className="sticky top-0 z-50 w-full border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-xl supports-[padding:env(safe-area-inset-top)]:pt-[env(safe-area-inset-top)]">
-            <div className="container mx-auto flex h-14 min-h-[56px] max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-                <Link
-                    href="/"
-                    className="group flex min-h-[44px] min-w-[44px] items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 rounded-lg"
-                >
-                    <span className="font-mono text-base font-semibold tracking-tight text-zinc-100 transition-colors group-hover:text-cyan-400 sm:text-lg">
-                        Gilles Heinesch
-                    </span>
+        <header className="sticky top-0 z-50 w-full border-b border-ink bg-paper/95 backdrop-blur-sm supports-[padding:env(safe-area-inset-top)]:pt-[env(safe-area-inset-top)]">
+            <div className="page flex h-16 items-center justify-between">
+                <Link href="/" onClick={closeMenu} className="display flex min-h-11 items-center text-2xl">
+                    Gilles Heinesch
                 </Link>
-                <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
+                <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
                     {NAV.map((item) => {
                         const active = isActivePath(pathname, item.href);
                         return (
@@ -67,84 +49,51 @@ export default function Header() {
                                 key={item.name}
                                 href={item.href}
                                 aria-current={active ? "page" : undefined}
-                                className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 rounded-lg"
+                                className={cn(
+                                    "flex h-16 items-center border-b-[3px] pt-[3px] text-[0.95rem] font-medium transition-colors hover:text-route",
+                                    active ? "border-route text-ink" : "border-transparent text-ink-soft",
+                                )}
                             >
-                                <motion.span
-                                    className={cn(
-                                        "relative inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-zinc-800/50 hover:text-cyan-400",
-                                        active ? "text-cyan-400" : "text-zinc-400",
-                                    )}
-                                    whileHover={{ y: -1 }}
-                                    transition={{ duration: 0.15 }}
-                                >
-                                    {item.name}
-                                    {active && (
-                                        <motion.span
-                                            layoutId="nav-active"
-                                            aria-hidden
-                                            className="absolute inset-x-3 -bottom-px h-0.5 rounded-full bg-cyan-400"
-                                        />
-                                    )}
-                                </motion.span>
+                                {item.name}
                             </Link>
                         );
                     })}
                 </nav>
-                <motion.button
+                <button
                     type="button"
-                    className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-zinc-400 transition-colors hover:bg-zinc-800/50 hover:text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 md:hidden"
+                    className="-mr-2 flex h-11 w-11 items-center justify-center text-ink md:hidden"
                     onClick={() => setOpen(!open)}
                     aria-label={open ? "Close menu" : "Open menu"}
                     aria-expanded={open}
-                    whileTap={{ scale: 0.98 }}
+                    aria-controls="mobile-nav"
                 >
-                    {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-                </motion.button>
+                    {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+                </button>
             </div>
-            <AnimatePresence>
-                {open && (
-                    <>
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            transition={{ duration: 0.15 }}
-                            className="fixed inset-0 z-40 bg-zinc-950/60 backdrop-blur-sm md:hidden"
-                            aria-hidden
-                            onClick={closeMenu}
-                        />
-                        <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: "auto" }}
-                            exit={{ opacity: 0, height: 0 }}
-                            transition={{ duration: 0.2 }}
-                            className="relative z-50 border-t border-zinc-800 bg-zinc-950/98 md:hidden"
-                        >
-                            <nav className="container mx-auto flex flex-col px-4 py-3 sm:px-6" aria-label="Mobile">
-                                {NAV.map((item) => {
-                                    const active = isActivePath(pathname, item.href);
-                                    return (
-                                        <Link
-                                            key={item.name}
-                                            href={item.href}
-                                            onClick={closeMenu}
-                                            aria-current={active ? "page" : undefined}
-                                            className={cn(
-                                                "flex min-h-[48px] items-center rounded-lg border-l-2 px-4 py-3 text-base font-medium transition-colors hover:bg-zinc-800/50 hover:text-cyan-400 active:bg-zinc-800/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-inset",
-                                                active
-                                                    ? "border-cyan-400 bg-zinc-800/40 text-cyan-400"
-                                                    : "border-transparent text-zinc-400",
-                                            )}
-                                        >
-                                            {item.name}
-                                        </Link>
-                                    );
-                                })}
-                            </nav>
-                        </motion.div>
-                    </>
-                )}
-            </AnimatePresence>
+            {open && (
+                <nav id="mobile-nav" className="border-t border-line md:hidden" aria-label="Mobile">
+                    <ul className="page py-2">
+                        {NAV.map((item) => {
+                            const active = isActivePath(pathname, item.href);
+                            return (
+                                <li key={item.name} className="border-b border-line last:border-0">
+                                    <Link
+                                        href={item.href}
+                                        onClick={closeMenu}
+                                        aria-current={active ? "page" : undefined}
+                                        className={cn(
+                                            "display flex min-h-14 items-center text-3xl",
+                                            active ? "text-route" : "text-ink",
+                                        )}
+                                    >
+                                        {item.name}
+                                    </Link>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </nav>
+            )}
         </header>
     );
 }

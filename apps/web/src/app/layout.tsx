@@ -1,10 +1,24 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import { MotionProvider } from "@/components/motion-provider";
 import "@/styles/globals.css";
 import { GeistMono } from "geist/font/mono";
-import { GeistSans } from "geist/font/sans";
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+
+/**
+ * Archivo variable font, self-hosted. One family covers the whole site: its width axis gives
+ * condensed headlines (see `.display` in globals.css) and regular-width body text.
+ */
+const archivo = localFont({
+    src: [
+        { path: "../fonts/archivo-latin-wdth-normal.woff2", style: "normal" },
+        { path: "../fonts/archivo-latin-wdth-italic.woff2", style: "italic" },
+    ],
+    weight: "100 900",
+    declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+    variable: "--font-archivo",
+    display: "swap",
+});
 
 /** Base URL for absolute OG/Twitter links — use NEXT_PUBLIC_SITE_URL or fallback */
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://heinesch.com";
@@ -38,28 +52,24 @@ export const viewport: Viewport = {
     width: "device-width",
     initialScale: 1,
     maximumScale: 5,
-    themeColor: "#18181b",
+    themeColor: "#eef2f3",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="en" className="dark" suppressHydrationWarning>
+        <html lang="en" suppressHydrationWarning>
             <body
-                className={`${GeistSans.variable} ${GeistMono.variable} min-h-screen bg-zinc-950 font-sans text-zinc-100 antialiased overflow-x-hidden`}
+                className={`${archivo.variable} ${GeistMono.variable} overflow-x-hidden bg-paper font-sans text-ink antialiased`}
             >
                 <a
                     href="#main-content"
-                    className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-cyan-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                    className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-sheet"
                 >
                     Skip to content
                 </a>
-                <MotionProvider>
-                    <div className="content">
-                        <Header />
-                        <main id="main-content">{children}</main>
-                        <Footer />
-                    </div>
-                </MotionProvider>
+                <Header />
+                <main id="main-content">{children}</main>
+                <Footer />
             </body>
         </html>
     );

@@ -8,9 +8,9 @@ test.describe("Blog", () => {
     });
 
     test("post detail renders markdown", async ({ page }) => {
-        await page.goto("/blog/2026-02-17");
+        await page.goto("/blog/2026-02-09");
         await expect(page.getByRole("heading", { level: 1 })).toContainText("Launch of Pilotflows");
-        await expect(page.getByRole("heading", { level: 2 })).toContainText("Introduction");
+        await expect(page.getByRole("heading", { level: 2 }).first()).toContainText("Why we built Pilotflows");
     });
 
     test("unknown slug returns 404", async ({ page }) => {

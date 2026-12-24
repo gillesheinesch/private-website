@@ -7,28 +7,24 @@ export function AuthorCard() {
     return (
         <aside
             aria-label="About the author"
-            className="mt-10 flex items-start gap-4 rounded-xl border border-zinc-800 bg-zinc-900/40 p-4 sm:p-5"
+            className="mt-10 flex items-center gap-5 border-y-[1.5px] border-ink py-6"
         >
-            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-1 ring-cyan-500/40">
+            <div className="relative h-20 w-20 shrink-0 overflow-hidden border border-ink">
                 <Image
                     src="/images/gillesheinesch.png"
                     alt=""
                     fill
-                    sizes="56px"
-                    className="object-cover object-[35%_30%]"
+                    sizes="80px"
+                    className="object-cover object-[38%_30%]"
                 />
             </div>
             <div className="min-w-0">
-                <p className="text-xs uppercase tracking-wider text-zinc-500">Written by</p>
-                <Link
-                    href="/about"
-                    className="font-mono font-semibold text-zinc-100 transition-colors hover:text-cyan-400"
-                >
+                <p className="text-sm text-ink-soft">Written by</p>
+                <Link href="/about" className="display text-3xl transition-colors hover:text-route">
                     {profile.name}
                 </Link>
-                <p className="mt-1 text-sm leading-relaxed text-zinc-400">
-                    {profile.tagline}. Flying the Boeing 737 for Luxair and building software for pilots and flight
-                    crews.
+                <p className="mt-1 leading-relaxed text-ink-soft">
+                    Flies the Boeing 737 for Luxair and builds software for pilots and flight crews.
                 </p>
             </div>
         </aside>

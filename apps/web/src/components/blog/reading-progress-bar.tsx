@@ -22,7 +22,7 @@ export function ReadingProgressBar() {
 
     return (
         <div
-            className="fixed left-0 top-0 z-[60] h-0.5 bg-cyan-500/80 transition-[width] duration-150 ease-out"
+            className="fixed left-0 top-0 z-[60] h-[3px] bg-route transition-[width] duration-150 ease-out"
             style={{ width: `${progress * 100}%` }}
             aria-hidden
         />

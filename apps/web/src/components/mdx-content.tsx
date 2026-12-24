@@ -9,7 +9,7 @@ const blogComponents: Components = {
     a: ({ href, children }) => (
         <a
             href={href}
-            className="text-cyan-400 underline hover:text-cyan-300"
+            className="text-link"
             target={href?.startsWith("http") ? "_blank" : undefined}
             rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
         >
@@ -19,46 +19,40 @@ const blogComponents: Components = {
     h2: ({ node: _node, children, ...props }) => (
         <h2
             {...props}
-            className="mt-12 mb-4 border-l-4 border-cyan-500 pl-4 font-mono text-xl font-bold text-zinc-100 sm:text-2xl"
+            className="display mt-14 mb-4 text-3xl sm:text-4xl"
         >
             {children}
         </h2>
     ),
     h3: ({ node: _node, children, ...props }) => (
-        <h3 {...props} className="mt-8 mb-3 font-mono text-lg font-semibold text-zinc-200 sm:text-xl">
+        <h3 {...props} className="mt-10 mb-3 text-xl font-semibold sm:text-2xl">
             {children}
         </h3>
     ),
     blockquote: ({ node: _node, children, ...props }) => (
         <blockquote
             {...props}
-            className="my-6 border-l-4 border-cyan-500 bg-cyan-500/5 py-2 pl-4 pr-4 italic text-zinc-300"
+            className="my-8 border-l-[3px] border-route py-1 pl-5 text-xl italic leading-relaxed text-ink"
         >
             {children}
         </blockquote>
     ),
     ul: ({ node: _node, children, ...props }) => (
-        <ul {...props} className="my-4 space-y-2 pl-6 [&>li]:marker:text-cyan-500/80">
+        <ul {...props} className="my-4 space-y-2 pl-6 [&>li]:marker:text-chart">
             {children}
         </ul>
     ),
     ol: ({ node: _node, children, ...props }) => (
         <ol
             {...props}
-            className="my-4 list-decimal space-y-2 pl-6 [&>li]:marker:font-medium [&>li]:marker:text-cyan-500/80"
+            className="my-4 list-decimal space-y-2 pl-6 [&>li]:marker:font-semibold [&>li]:marker:text-chart"
         >
             {children}
         </ol>
     ),
-    hr: () => (
-        <hr
-            className="my-8 border-0 bg-gradient-to-r from-transparent via-cyan-500/40 to-transparent"
-            style={{ height: "1px" }}
-            aria-hidden
-        />
-    ),
+    hr: () => <hr className="my-10 border-0 border-t border-ink" aria-hidden />,
     strong: ({ node: _node, children, ...props }) => (
-        <strong {...props} className="font-semibold text-cyan-300/90">
+        <strong {...props} className="font-semibold text-ink">
             {children}
         </strong>
     ),
@@ -70,10 +64,10 @@ const blogComponents: Components = {
                 alt={alt ?? ""}
                 loading="lazy"
                 decoding="async"
-                className="w-full rounded-lg border border-zinc-700"
+                className="w-full border border-ink"
                 {...props}
             />
-            {alt && <span className="mt-2 block text-center text-sm italic text-zinc-500">{alt}</span>}
+            {alt && <span className="mt-2 block text-sm text-ink-soft">{alt}</span>}
         </span>
     ),
 };

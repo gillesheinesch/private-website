@@ -7,39 +7,60 @@ const SOCIAL = [
     { label: "GitHub", href: profile.github, icon: GitHubIcon },
 ];
 
-/** Site-wide footer: copyright, home link and social profiles. */
+const PAGES = [
+    { name: "Projects", href: "/projects" },
+    { name: "Blog", href: "/blog" },
+    { name: "About", href: "/about" },
+];
+
+/** Site-wide footer: name, page links, social profiles and copyright. */
 export default function Footer() {
     const year = new Date().getFullYear();
     return (
-        <footer className="mt-auto border-t border-zinc-800 bg-zinc-950 py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-            <div className="container mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-4 text-sm sm:flex-row sm:px-6 lg:px-8">
-                <p className="text-zinc-500">
-                    <span>&copy; {year}</span>
-                    <span className="mx-2 text-zinc-600" aria-hidden>
-                        ·
-                    </span>
-                    <Link
-                        href="/"
-                        className="min-h-[44px] inline-flex items-center justify-center font-medium text-zinc-400 underline-offset-4 transition-colors hover:text-cyan-400 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950 rounded-sm px-1 sm:min-h-0"
-                    >
-                        Gilles Heinesch
-                    </Link>
-                </p>
-                <ul className="flex items-center gap-1" aria-label="Social profiles">
-                    {SOCIAL.map(({ label, href, icon: Icon }) => (
-                        <li key={label}>
-                            <a
-                                href={href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label={label}
-                                className="flex h-11 w-11 items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-zinc-800/50 hover:text-cyan-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
-                            >
-                                <Icon className="h-4 w-4" />
-                            </a>
-                        </li>
-                    ))}
-                </ul>
+        <footer className="mt-24 bg-ink pb-[max(2rem,env(safe-area-inset-bottom))] pt-12 text-sheet sm:mt-32">
+            <div className="page">
+                <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                        <Link href="/" className="display text-4xl hover:text-white sm:text-5xl">
+                            Gilles Heinesch
+                        </Link>
+                        <p className="mt-3 max-w-sm text-sheet/70">
+                            Based at {profile.homeBase}, {profile.location}.
+                        </p>
+                    </div>
+                    <nav aria-label="Footer">
+                        <ul className="flex flex-wrap gap-x-6 gap-y-1">
+                            {PAGES.map((page) => (
+                                <li key={page.href}>
+                                    <Link
+                                        href={page.href}
+                                        className="flex min-h-11 items-center font-medium underline decoration-transparent decoration-2 underline-offset-4 transition-colors hover:decoration-[#e24aa9]"
+                                    >
+                                        {page.name}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+                </div>
+                <div className="mt-10 flex items-center justify-between border-t border-sheet/25 pt-4 text-sm text-sheet/70">
+                    <p className="figures">&copy; {year} Gilles Heinesch</p>
+                    <ul className="-mr-3 flex items-center" aria-label="Social profiles">
+                        {SOCIAL.map(({ label, href, icon: Icon }) => (
+                            <li key={label}>
+                                <a
+                                    href={href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={label}
+                                    className="flex h-11 w-11 items-center justify-center transition-colors hover:text-white"
+                                >
+                                    <Icon className="h-5 w-5" />
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
             </div>
         </footer>
     );

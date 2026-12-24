@@ -1,4 +1,4 @@
-import { BlogPostCard } from "@/components/blog/blog-post-card";
+import { BlogPostRow } from "@/components/blog/blog-post-row";
 import { getAllPosts, getPostsGroupedByYearMonth, getReadingTimeMinutes } from "@/lib/blog";
 import type { Metadata } from "next";
 
@@ -27,46 +27,42 @@ export default function BlogPage() {
     const groups = posts.length >= GROUP_THRESHOLD ? getPostsGroupedByYearMonth() : [];
 
     return (
-        <div className="container mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
-            <header className="mb-8 sm:mb-12">
-                <h1 className="font-mono text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">Blog</h1>
-                <p className="mt-2 text-zinc-400">Notes on flying, building aviation software, and startups.</p>
+        <div className="page pt-10 sm:pt-16">
+            <header className="border-b-[1.5px] border-ink pb-8 sm:pb-10">
+                <h1 className="display text-[clamp(3.25rem,10vw,6.5rem)]">Blog</h1>
+                <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl">
+                    Notes on flying, building aviation software, and startups.
+                </p>
             </header>
 
             {posts.length === 0 ? (
-                <p className="text-zinc-500">No posts yet.</p>
+                <p className="py-10 text-lg text-ink-soft">Nothing published yet.</p>
             ) : groups.length === 0 ? (
-                <div className="space-y-6">
+                <ul>
                     {posts.map((post) => (
-                        <BlogPostCard key={post.slug} post={post} readingTime={getReadingTimeMinutes(post.content)} />
+                        <BlogPostRow key={post.slug} post={post} readingTime={getReadingTimeMinutes(post.content)} />
                     ))}
-                </div>
+                </ul>
             ) : (
-                <div className="space-y-10">
-                    {groups.map(({ year, yearLabel, months }) => (
-                        <section key={year}>
-                            <h2 className="mb-4 font-mono text-lg font-semibold text-zinc-300">{yearLabel}</h2>
-                            <div className="space-y-8">
-                                {months.map(({ month, monthLabel, posts }) => (
-                                    <div key={`${year}-${month}`}>
-                                        <h3 className="mb-3 text-sm font-medium uppercase tracking-wider text-cyan-500/80">
-                                            {monthLabel}
-                                        </h3>
-                                        <div className="space-y-6">
-                                            {posts.map((post) => (
-                                                <BlogPostCard
-                                                    key={post.slug}
-                                                    post={post}
-                                                    readingTime={getReadingTimeMinutes(post.content)}
-                                                />
-                                            ))}
-                                        </div>
-                                    </div>
-                                ))}
+                groups.map(({ year, yearLabel, months }) => (
+                    <section key={year} className="pt-10">
+                        <h2 className="display text-4xl text-chart sm:text-5xl">{yearLabel}</h2>
+                        {months.map(({ month, monthLabel, posts }) => (
+                            <div key={`${year}-${month}`} className="mt-6">
+                                <h3 className="border-b border-ink pb-2 text-lg font-semibold">{monthLabel}</h3>
+                                <ul>
+                                    {posts.map((post) => (
+                                        <BlogPostRow
+                                            key={post.slug}
+                                            post={post}
+                                            readingTime={getReadingTimeMinutes(post.content)}
+                                        />
+                                    ))}
+                                </ul>
                             </div>
-                        </section>
-                    ))}
-                </div>
+                        ))}
+                    </section>
+                ))
             )}
         </div>
     );
