@@ -1,22 +1,12 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import { MotionProvider } from "@/components/motion-provider";
 import { JsonLd } from "@/components/json-ld";
 import { FEED_ALTERNATES, graph, personSchema, PROFILE_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL, websiteSchema } from "@/lib/site";
 import "@/styles/globals.css";
 import { GeistMono } from "geist/font/mono";
+import { GeistSans } from "geist/font/sans";
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
-
-/** Source Serif 4 variable font, self-hosted: the one typeface used across the site */
-const sourceSerif = localFont({
-    src: [
-        { path: "../fonts/source-serif-4-latin-wght-normal.woff2", style: "normal" },
-        { path: "../fonts/source-serif-4-latin-wght-italic.woff2", style: "italic" },
-    ],
-    weight: "200 900",
-    variable: "--font-source-serif",
-    display: "swap",
-});
 
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
@@ -68,26 +58,30 @@ export const viewport: Viewport = {
     width: "device-width",
     initialScale: 1,
     maximumScale: 5,
-    themeColor: "#ffffff",
+    themeColor: "#09090b",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="en" suppressHydrationWarning>
+        <html lang="en" className="dark" suppressHydrationWarning>
             <body
-                className={`${sourceSerif.variable} ${GeistMono.variable} overflow-x-hidden bg-white font-serif text-[1.0625rem] leading-relaxed text-ink antialiased`}
+                className={`${GeistSans.variable} ${GeistMono.variable} min-h-screen bg-zinc-950 font-sans text-zinc-100 antialiased overflow-x-hidden`}
             >
                 {/* Site-wide structured data: who the site is about and what it is */}
                 <JsonLd data={graph(websiteSchema, personSchema)} />
                 <a
                     href="#main-content"
-                    className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-white"
+                    className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-cyan-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400"
                 >
                     Skip to content
                 </a>
-                <Header />
-                <main id="main-content">{children}</main>
-                <Footer />
+                <MotionProvider>
+                    <div className="content">
+                        <Header />
+                        <main id="main-content">{children}</main>
+                        <Footer />
+                    </div>
+                </MotionProvider>
             </body>
         </html>
     );

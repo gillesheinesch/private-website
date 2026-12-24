@@ -1,4 +1,4 @@
-import { BlogPostRow } from "@/components/blog/blog-post-row";
+import { BlogPostCard } from "@/components/blog/blog-post-card";
 import { getAllPosts, getPostsGroupedByYearMonth, getReadingTimeMinutes } from "@/lib/blog";
 import { JsonLd } from "@/components/json-ld";
 import { breadcrumbSchema, FEED_ALTERNATES, graph, PERSON_ID, SITE_URL } from "@/lib/site";
@@ -57,41 +57,47 @@ export default function BlogPage() {
     );
 
     return (
-        <div className="page pt-6 sm:pt-10">
+        <div className="container mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
             <JsonLd data={blogSchema} />
-            <h1 className="text-4xl font-semibold leading-tight sm:text-5xl">Blog</h1>
-            <p className="mt-4 text-xl leading-relaxed text-muted">
-                Notes on flying, building aviation software, and startups.
-            </p>
+            <header className="mb-8 sm:mb-12">
+                <h1 className="font-mono text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">Blog</h1>
+                <p className="mt-2 text-zinc-400">Notes on flying, building aviation software, and startups.</p>
+            </header>
 
             {posts.length === 0 ? (
-                <p className="mt-10 text-muted">Nothing published yet.</p>
+                <p className="text-zinc-500">No posts yet.</p>
             ) : groups.length === 0 ? (
-                <ul className="mt-6">
+                <div className="space-y-6">
                     {posts.map((post) => (
-                        <BlogPostRow key={post.slug} post={post} readingTime={getReadingTimeMinutes(post.content)} />
+                        <BlogPostCard key={post.slug} post={post} readingTime={getReadingTimeMinutes(post.content)} />
                     ))}
-                </ul>
+                </div>
             ) : (
-                groups.map(({ year, yearLabel, months }) => (
-                    <section key={year} className="mt-12">
-                        <h2 className="text-[1.75rem] font-semibold">{yearLabel}</h2>
-                        {months.map(({ month, monthLabel, posts }) => (
-                            <div key={`${year}-${month}`} className="mt-4">
-                                <h3 className="border-b border-ink pb-1 text-lg font-semibold">{monthLabel}</h3>
-                                <ul>
-                                    {posts.map((post) => (
-                                        <BlogPostRow
-                                            key={post.slug}
-                                            post={post}
-                                            readingTime={getReadingTimeMinutes(post.content)}
-                                        />
-                                    ))}
-                                </ul>
+                <div className="space-y-10">
+                    {groups.map(({ year, yearLabel, months }) => (
+                        <section key={year}>
+                            <h2 className="mb-4 font-mono text-lg font-semibold text-zinc-300">{yearLabel}</h2>
+                            <div className="space-y-8">
+                                {months.map(({ month, monthLabel, posts }) => (
+                                    <div key={`${year}-${month}`}>
+                                        <h3 className="mb-3 text-sm font-medium uppercase tracking-wider text-cyan-500/80">
+                                            {monthLabel}
+                                        </h3>
+                                        <div className="space-y-6">
+                                            {posts.map((post) => (
+                                                <BlogPostCard
+                                                    key={post.slug}
+                                                    post={post}
+                                                    readingTime={getReadingTimeMinutes(post.content)}
+                                                />
+                                            ))}
+                                        </div>
+                                    </div>
+                                ))}
                             </div>
-                        ))}
-                    </section>
-                ))
+                        </section>
+                    ))}
+                </div>
             )}
         </div>
     );

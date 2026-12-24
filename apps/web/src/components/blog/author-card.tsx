@@ -5,21 +5,31 @@ import Link from "next/link";
 /** "Written by" box at the end of a blog post */
 export function AuthorCard() {
     return (
-        <aside aria-label="About the author" className="mt-12 flex items-center gap-4 border-t border-rule pt-6">
-            <Image
-                src="/images/gillesheinesch.png"
-                alt=""
-                width={64}
-                height={64}
-                className="h-16 w-16 shrink-0 rounded-full object-cover object-[38%_30%]"
-            />
-            <p>
-                Written by{" "}
-                <Link href="/about" className="link font-semibold">
+        <aside
+            aria-label="About the author"
+            className="mt-10 flex items-start gap-4 rounded-xl border border-zinc-800 bg-zinc-900/40 p-4 sm:p-5"
+        >
+            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-1 ring-cyan-500/40">
+                <Image
+                    src="/images/gillesheinesch.png"
+                    alt=""
+                    fill
+                    sizes="56px"
+                    className="object-cover object-[35%_30%]"
+                />
+            </div>
+            <div className="min-w-0">
+                <p className="text-xs uppercase tracking-wider text-zinc-500">Written by</p>
+                <Link
+                    href="/about"
+                    className="font-mono font-semibold text-zinc-100 transition-colors hover:text-cyan-400"
+                >
                     {profile.name}
                 </Link>
-                , an airline pilot from Luxembourg who builds software for pilots and flight crews.
-            </p>
+                <p className="mt-1 text-sm leading-relaxed text-zinc-400">
+                    Airline pilot from Luxembourg, building software for pilots and flight crews.
+                </p>
+            </div>
         </aside>
     );
 }

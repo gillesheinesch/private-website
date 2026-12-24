@@ -1,11 +1,11 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import HomePage from "../(home)/page";
 
 describe("Home page (integration)", () => {
-    it("uses the name as the main heading and introduces Gilles as a pilot", () => {
+    it("renders hero name and monospace tag line", () => {
         render(<HomePage />);
-        expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Gilles Heinesch");
-        expect(screen.getByText(/airline pilot from Luxembourg/)).toBeInTheDocument();
+        expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/Gilles Heinesch/);
+        expect(screen.getByText(/Airline pilot · Software for pilots/)).toBeInTheDocument();
     });
 
     it("does not name an aircraft type", () => {
@@ -13,24 +13,22 @@ describe("Home page (integration)", () => {
         expect(container).not.toHaveTextContent(/737|Boeing/);
     });
 
-    it("renders the profile photo with descriptive alt text", () => {
+    it("renders typing line const flight = code.takeoff()", () => {
         render(<HomePage />);
-        expect(screen.getByRole("img", { name: /Gilles Heinesch/ })).toBeInTheDocument();
+        expect(screen.getByText(/const flight = code\.takeoff\(\)/)).toBeInTheDocument();
     });
 
-    it("lists every project with a link to its section on the Projects page", () => {
+    it("renders Projects, Blog, About links", () => {
         render(<HomePage />);
-        const section = screen.getByRole("region", { name: "Projects" });
-        expect(within(section).getByRole("link", { name: "Pilotflows" })).toHaveAttribute(
-            "href",
-            "/projects#pilotflows",
-        );
-        expect(within(section).getByRole("link", { name: "RosterX" })).toHaveAttribute("href", "/projects#rosterx");
-        expect(within(section).getAllByRole("listitem")).toHaveLength(5);
+        expect(screen.getByRole("link", { name: /^projects$/i })).toBeInTheDocument();
+        expect(screen.getByRole("link", { name: /^blog$/i })).toBeInTheDocument();
+        expect(screen.getByRole("link", { name: /^about$/i })).toBeInTheDocument();
     });
 
-    it("shows the latest blog post", () => {
+    it("renders flight log with projects and latest blog post", () => {
         render(<HomePage />);
+        expect(screen.getByText("Pilotflows")).toBeInTheDocument();
+        expect(screen.getByText("RosterX Web Application")).toBeInTheDocument();
         expect(screen.getByRole("link", { name: "Launch of Pilotflows" })).toHaveAttribute(
             "href",
             "/blog/2026-02-09",

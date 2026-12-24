@@ -1,8 +1,7 @@
 "use client";
 
 import { FacebookIcon, LinkedInIcon, XIcon } from "@/components/brand-icons";
-import { Check, Link2 } from "lucide-react";
-import { useState } from "react";
+import { Link2 } from "lucide-react";
 
 interface SharePostProps {
     /** Full absolute URL of the post (e.g. https://heinesch.com/blog/slug) */
@@ -26,7 +25,7 @@ function ShareLink({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={label}
-            className="flex h-10 w-10 items-center justify-center rounded-md border border-rule text-muted hover:border-ink hover:text-ink"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-700/80 bg-zinc-800/50 text-zinc-400 transition-colors hover:border-cyan-500/50 hover:bg-cyan-500/10 hover:text-cyan-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
         >
             <Icon className="h-4 w-4" />
         </a>
@@ -43,21 +42,18 @@ export function SharePost({ url, title, description }: SharePostProps) {
     const linkedInHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`;
     const facebookHref = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
 
-    const [copied, setCopied] = useState(false);
-
     const copyLink = async () => {
         try {
             await navigator.clipboard.writeText(fullUrl);
-            setCopied(true);
-            window.setTimeout(() => setCopied(false), 2000);
+            // Optional: toast or brief feedback — keep minimal for now
         } catch {
-            /* clipboard unavailable: leave the button as it is */
+            /* ignore */
         }
     };
 
     return (
         <div className="flex flex-wrap items-center gap-3">
-            <span className="text-muted">Share this post</span>
+            <span className="text-sm font-medium text-zinc-500">Share this post</span>
             <div className="flex items-center gap-2">
                 <ShareLink href={twitterHref} label="Share on X" icon={XIcon} />
                 <ShareLink href={linkedInHref} label="Share on LinkedIn" icon={LinkedInIcon} />
@@ -65,10 +61,10 @@ export function SharePost({ url, title, description }: SharePostProps) {
                 <button
                     type="button"
                     onClick={copyLink}
-                    aria-label={copied ? "Link copied" : "Copy link"}
-                    className="flex h-10 w-10 items-center justify-center rounded-md border border-rule text-muted hover:border-ink hover:text-ink"
+                    aria-label="Copy link"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-700/80 bg-zinc-800/50 text-zinc-400 transition-colors hover:border-cyan-500/50 hover:bg-cyan-500/10 hover:text-cyan-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-950"
                 >
-                    {copied ? <Check className="h-4 w-4" /> : <Link2 className="h-4 w-4" />}
+                    <Link2 className="h-4 w-4" />
                 </button>
             </div>
         </div>

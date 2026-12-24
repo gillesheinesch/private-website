@@ -5,6 +5,7 @@ test.describe("Home page", () => {
         await page.goto("/");
         await expect(page.getByRole("heading", { level: 1 })).toContainText("Gilles Heinesch");
         await expect(page.getByText(/airline pilot from Luxembourg/)).toBeVisible();
+        await expect(page.getByText(/const flight = code\.takeoff/)).toBeVisible();
     });
 
     test("has nav links", async ({ page }) => {
@@ -15,10 +16,17 @@ test.describe("Home page", () => {
         }
     });
 
-    test("project links jump to the project on the projects page", async ({ page }) => {
+    test("terminal shows projects from data", async ({ page }) => {
         await page.goto("/");
-        await page.getByRole("region", { name: "Projects" }).getByRole("link", { name: "RosterX" }).click();
-        await expect(page).toHaveURL(/\/projects#rosterx/);
+        await expect(page.getByText(/ls projects\//)).toBeVisible();
+        await expect(page.getByText("RosterX Web Application")).toBeVisible();
+    });
+
+    test("navigates to projects", async ({ page }) => {
+        await page.goto("/");
+        await page.getByRole("link", { name: "View projects" }).click();
+        await expect(page).toHaveURL(/\/projects/);
+        await expect(page.getByRole("heading", { level: 1 })).toContainText("Projects");
     });
 
     test("exposes SEO metadata and structured data", async ({ page }) => {
