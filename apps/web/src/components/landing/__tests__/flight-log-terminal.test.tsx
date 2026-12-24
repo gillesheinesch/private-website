@@ -52,26 +52,14 @@ describe("FlightLogTerminal", () => {
         expect(link).toHaveAttribute("href", "/projects");
     });
 
-    it("links each project to its own page", () => {
-        render(<FlightLogTerminal />);
-        expect(screen.getByRole("link", { name: "Pilotflows" })).toHaveAttribute("href", "/projects/pilotflows");
-    });
-
     describe("typed commands", () => {
         beforeEach(() => push.mockClear());
 
         it("lists the commands on help", () => {
             render(<FlightLogTerminal />);
             const input = type("help");
-            expect(screen.getByText("what I'm working on this month")).toBeInTheDocument();
+            expect(screen.getByText("where to find me")).toBeInTheDocument();
             expect(input).toHaveValue("");
-        });
-
-        it("prints the now lines", () => {
-            render(<FlightLogTerminal />);
-            type("now");
-            expect(screen.getByText("December 2026")).toBeInTheDocument();
-            expect(screen.getByText(/Flying the line/)).toBeInTheDocument();
         });
 
         it("shows only LinkedIn and GitHub on contact", () => {
@@ -94,7 +82,7 @@ describe("FlightLogTerminal", () => {
         it("opens a project page by name", () => {
             render(<FlightLogTerminal />);
             type("open roster");
-            expect(push).toHaveBeenCalledWith("/projects/rosterx");
+            expect(push).toHaveBeenCalledWith("/projects#rosterx");
             expect(screen.getByText(/Opening RosterX Web Application/)).toBeInTheDocument();
         });
 
@@ -122,9 +110,9 @@ describe("FlightLogTerminal", () => {
 
         it("recalls the previous command with the up arrow", () => {
             render(<FlightLogTerminal />);
-            const input = type("now");
+            const input = type("help");
             fireEvent.keyDown(input, { key: "ArrowUp" });
-            expect(input).toHaveValue("now");
+            expect(input).toHaveValue("help");
             fireEvent.keyDown(input, { key: "ArrowDown" });
             expect(input).toHaveValue("");
         });

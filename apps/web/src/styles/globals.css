@@ -174,33 +174,3 @@ main {
         animation: none;
     }
 }
-
-/* Project page: header, image and story rise in one after another on load */
-@keyframes project-rise {
-    from {
-        opacity: 0;
-        transform: translateY(14px);
-    }
-    to {
-        opacity: 1;
-        transform: none;
-    }
-}
-
-.project-rise {
-    animation: project-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.project-rise-2 {
-    animation-delay: 0.12s;
-}
-
-.project-rise-3 {
-    animation-delay: 0.24s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .project-rise {
-        animation: none;
-    }
-}

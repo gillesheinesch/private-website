@@ -35,10 +35,4 @@ describe("Home page (integration)", () => {
         const [latest] = getAllPosts();
         expect(screen.getByRole("link", { name: latest!.title })).toHaveAttribute("href", `/blog/${latest!.slug}`);
     });
-
-    it("renders the Now section", () => {
-        render(<HomePage />);
-        expect(screen.getByRole("heading", { level: 2, name: "Now" })).toBeInTheDocument();
-        expect(screen.getByText(/Flying the line/)).toBeInTheDocument();
-    });
 });

@@ -2,7 +2,6 @@
 
 import { Card, CardContent } from "@/components/ui/card";
 import { profile } from "@/data/about";
-import { formatNowMonth, now } from "@/data/now";
 import { projects } from "@/data/projects";
 import { motion, type Variants } from "framer-motion";
 import { ArrowRight } from "lucide-react";
@@ -36,7 +35,6 @@ const HELP: [string, string][] = [
     ["projects", "what I've built"],
     ["open <name>", "open a project, e.g. open rosterx"],
     ["blog", "latest posts"],
-    ["now", "what I'm working on this month"],
     ["contact", "where to find me"],
     ["clear", "clear the screen"],
 ];
@@ -44,10 +42,7 @@ const HELP: [string, string][] = [
 function projectLines(): ReactNode[] {
     return projects.map((project) => (
         <>
-            <Link href={`/projects/${project.slug}`} className={LINK_CLASS}>
-                {project.title}
-            </Link>{" "}
-            · {project.tagline}
+            <span className="text-emerald-400">{project.title}</span> · {project.tagline}
         </>
     ));
 }
@@ -129,18 +124,9 @@ export function runCommand(input: string, posts: LatestPost[]): { output: ReactN
             };
         case "projects":
         case "ls":
-            return { output: [...projectLines(), "Type open and a name to read the story, e.g. open pilotflows"] };
+            return { output: [...projectLines(), "Type open and a name to see one, e.g. open pilotflows"] };
         case "blog":
             return { output: posts.length > 0 ? posts.map(postLine) : ["No posts yet."] };
-        case "now":
-            return {
-                output: [
-                    <span key="month" className="text-zinc-500">
-                        {formatNowMonth(now.updated)}
-                    </span>,
-                    ...now.items,
-                ],
-            };
         case "contact":
             return {
                 output: [
@@ -164,7 +150,7 @@ export function runCommand(input: string, posts: LatestPost[]): { output: ReactN
             const target = arg.replace(/^projects\//, "").replace(/\/$/, "");
             if (PAGES[target]) return { output: [`Opening ${target}…`], navigate: PAGES[target] };
             const project = findProject(target);
-            if (project) return { output: [`Opening ${project.title}…`], navigate: `/projects/${project.slug}` };
+            if (project) return { output: [`Opening ${project.title}…`], navigate: `/projects#${project.slug}` };
             return { output: [`Nothing here is called "${arg}". Type projects to see the list.`] };
         }
         case "sudo":

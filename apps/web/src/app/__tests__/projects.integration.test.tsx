@@ -22,13 +22,4 @@ describe("Projects page (integration)", () => {
     expect(screen.getByText("FrëschKëscht S.à r.l.")).toBeInTheDocument();
     expect(screen.getByText("RosterX Web Application")).toBeInTheDocument();
   });
-
-  it("links each card to the project's own page", () => {
-    render(<ProjectsPage />);
-    expect(screen.getByRole("link", { name: "Pilotflows" })).toHaveAttribute("href", "/projects/pilotflows");
-    expect(screen.getByRole("link", { name: "Read the story of RosterX Web Application" })).toHaveAttribute(
-      "href",
-      "/projects/rosterx",
-    );
-  });
 });

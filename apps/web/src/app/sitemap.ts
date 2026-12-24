@@ -1,4 +1,3 @@
-import { projects } from "@/data/projects";
 import { getAllPosts } from "@/lib/blog";
 import { SITE_URL } from "@/lib/site";
 import type { MetadataRoute } from "next";
@@ -7,7 +6,7 @@ import type { MetadataRoute } from "next";
 const BASE_URL = SITE_URL;
 
 /**
- * Generate sitemap.xml for SEO — static pages, project pages and blog posts
+ * Generate sitemap.xml for SEO — static pages + dynamic blog posts
  * @see https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap
  */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -29,12 +28,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: `${BASE_URL}/blog`, lastModified: latestPost, changeFrequency: "weekly", priority: 0.9 },
     ];
 
-    const projectUrls: MetadataRoute.Sitemap = projects.map((project) => ({
-        url: `${BASE_URL}/projects/${project.slug}`,
-        lastModified: new Date(),
-        changeFrequency: "monthly" as const,
-        priority: 0.7,
-    }));
-
-    return [...staticUrls, ...projectUrls, ...blogUrls];
+    return [...staticUrls, ...blogUrls];
 }

@@ -14,13 +14,7 @@ describe("sitemap", () => {
         const result = sitemap();
         const blogUrls = result.filter((e) => e.url.includes("/blog/"));
         expect(blogUrls.length).toBeGreaterThan(0);
-        expect(blogUrls.every((e) => e.url.match(/\/blog\/\d{4}-\d{2}-\d{2}(-[a-z0-9-]+)?$/))).toBe(true);
-    });
-
-    it("returns one URL per project page", () => {
-        const urls = sitemap().map((e) => e.url);
-        expect(urls).toContain("https://heinesch.com/projects/pilotflows");
-        expect(urls).toContain("https://heinesch.com/projects/rosterx");
+        expect(blogUrls.every((e) => e.url.match(/\/blog\/\d{4}-\d{2}-\d{2}$/))).toBe(true);
     });
 
     it("each entry has url, lastModified, changeFrequency, priority", () => {
