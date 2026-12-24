@@ -61,7 +61,7 @@ export default function AboutPage() {
             >
                 <div className="shrink-0 mx-auto md:mx-0">
                     <Image
-                        src="/images/gillesheinesch.png"
+                        src="/images/gilles-heinesch.jpg"
                         alt={profile.name}
                         width={220}
                         height={220}

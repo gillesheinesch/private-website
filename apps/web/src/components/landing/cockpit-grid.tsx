@@ -1,5 +1,3 @@
-"use client";
-
 /** Subtle aviation-inspired grid — runway/nav style */
 export function CockpitGrid() {
   return (

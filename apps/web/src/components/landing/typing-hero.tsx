@@ -33,12 +33,12 @@ export function TypingHero() {
                 className="relative h-24 w-24 overflow-hidden rounded-full ring-2 ring-cyan-500/40 ring-offset-4 ring-offset-zinc-950 sm:h-28 sm:w-28"
             >
                 <Image
-                    src="/images/gillesheinesch.png"
+                    src="/images/gilles-heinesch.jpg"
                     alt={profile.name}
                     fill
                     sizes="112px"
                     priority
-                    className="object-cover object-[35%_30%]"
+                    className="object-cover"
                 />
             </motion.div>
 

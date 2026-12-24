@@ -11,11 +11,11 @@ export function AuthorCard() {
         >
             <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-1 ring-cyan-500/40">
                 <Image
-                    src="/images/gillesheinesch.png"
+                    src="/images/gilles-heinesch.jpg"
                     alt=""
                     fill
                     sizes="56px"
-                    className="object-cover object-[35%_30%]"
+                    className="object-cover"
                 />
             </div>
             <div className="min-w-0">

@@ -10,7 +10,7 @@ export const SITE_DESCRIPTION =
     "Gilles Heinesch is an airline pilot from Luxembourg and co-founder of Pilotflows. He builds software for pilots and flight crews and writes about flying, aviation software and startups.";
 
 /** Portrait used for social previews and structured data */
-export const PROFILE_IMAGE = { path: "/images/gillesheinesch.png", width: 908, height: 580 };
+export const PROFILE_IMAGE = { path: "/images/gilles-heinesch.jpg", width: 800, height: 800 };
 
 /**
  * RSS discovery link. Next.js replaces (does not merge) `alternates` per route, so every page that

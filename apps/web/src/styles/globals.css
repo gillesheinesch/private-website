@@ -7,13 +7,6 @@
     --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-/* Responsive container padding - comfortable on all screen sizes */
-@layer utilities {
-    .container-padding {
-        @apply px-4 sm:px-6 lg:px-8;
-    }
-}
-
 /* Smooth scroll for anchor links */
 html {
     scroll-behavior: smooth;
