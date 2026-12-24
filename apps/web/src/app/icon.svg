@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="14" fill="#09090b"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#06b6d4" stroke-opacity="0.5" stroke-width="3"/>
-  <text x="32" y="43" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" font-weight="700" fill="#22d3ee" letter-spacing="-1">GH</text>
+  <path d="M23.63 38.5Q21.12 38.5 19.24 37.15Q17.37 35.8 16.32 33.25Q15.26 30.69 15.26 27.03Q15.26 23.47 16.27 20.88Q17.28 18.29 19.15 16.89Q21.03 15.5 23.66 15.5Q26.92 15.5 28.95 17.51Q30.98 19.53 31.69 23.25L27.2 23.5Q26.45 19.47 23.69 19.47Q21.83 19.47 20.81 21.42Q19.79 23.37 19.79 27.03Q19.79 30.66 20.89 32.6Q21.99 34.53 23.97 34.53Q25.61 34.53 26.54 33.34Q27.47 32.15 27.54 30.01H23.63V26.57H31.63V38H28.68L28.59 35.59Q27.88 36.89 26.62 37.69Q25.37 38.5 23.63 38.5ZM33.12 38V16H37.52V24.95H44.34V16H48.74V38H44.34V28.92H37.52V38Z" fill="#fafafa"/>
+  <rect x="15.26" y="46" width="33.48" height="5" rx="1.5" fill="#22d3ee"/>
 </svg>
