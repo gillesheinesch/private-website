@@ -5,8 +5,10 @@ import { Hero } from "@/components/landing/hero";
 import { getAllPosts } from "@/lib/blog";
 
 export default function Home() {
-    const [latest] = getAllPosts();
-    const latestPost = latest ? { slug: latest.slug, title: latest.title, date: latest.date } : null;
+    const recentPosts = getAllPosts()
+        .slice(0, 3)
+        .map((post) => ({ slug: post.slug, title: post.title, date: post.date }));
+    const latestPost = recentPosts[0] ?? null;
 
     return (
         <div className="landing-noise relative min-h-[calc(100vh-8rem)] overflow-hidden">
@@ -15,9 +17,9 @@ export default function Home() {
 
             <Hero />
 
-            {/* Terminal — synced from profile, projects and blog data */}
+            {/* Terminal — synced from profile, projects and blog data, and it takes typed commands */}
             <section className="relative px-4 pb-16 sm:px-6 sm:pb-24 lg:px-8">
-                <FlightLogTerminal latestPost={latestPost} />
+                <FlightLogTerminal latestPost={latestPost} recentPosts={recentPosts} />
             </section>
         </div>
     );

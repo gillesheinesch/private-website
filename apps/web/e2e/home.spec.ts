@@ -44,3 +44,25 @@ test.describe("Home page", () => {
         expect(await res.text()).toContain("<rss");
     });
 });
+
+test.describe("Home terminal", () => {
+    test("answers typed commands", async ({ page }) => {
+        await page.goto("/");
+        const prompt = page.getByRole("textbox", { name: "Terminal command" });
+        await prompt.fill("help");
+        await prompt.press("Enter");
+        await expect(page.getByText("where to find me")).toBeVisible();
+        await prompt.fill("takeoff");
+        await prompt.press("Enter");
+        await expect(page.getByText(/Command not found: takeoff/)).toBeVisible();
+    });
+
+    test("opens a project from the prompt", async ({ page }) => {
+        await page.goto("/");
+        const prompt = page.getByRole("textbox", { name: "Terminal command" });
+        await prompt.fill("open rosterx");
+        await prompt.press("Enter");
+        await expect(page).toHaveURL(/\/projects#rosterx$/);
+        await expect(page.getByRole("heading", { level: 1 })).toContainText("Projects");
+    });
+});
