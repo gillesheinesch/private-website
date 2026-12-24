@@ -4,10 +4,10 @@ import { FlightLogTerminal } from "../flight-log-terminal";
 const latestPost = { slug: "2026-02-09", title: "Launch of Pilotflows", date: "2026-02-09" };
 
 describe("FlightLogTerminal", () => {
-    it("renders whoami with current flying role", () => {
+    it("renders whoami with the profile tagline", () => {
         render(<FlightLogTerminal />);
         expect(screen.getByText(/whoami/)).toBeInTheDocument();
-        expect(screen.getByText("First Officer B737")).toBeInTheDocument();
+        expect(screen.getByText("Airline pilot and software founder")).toBeInTheDocument();
     });
 
     it("renders home base", () => {

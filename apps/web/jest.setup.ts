@@ -9,4 +9,7 @@ class MockIntersectionObserver {
   rootMargin = "";
   thresholds = [];
 }
-window.IntersectionObserver = MockIntersectionObserver as unknown as typeof IntersectionObserver;
+// Guarded so suites that opt into the node environment (e.g. route handlers) can share this setup
+if (typeof window !== "undefined") {
+  window.IntersectionObserver = MockIntersectionObserver as unknown as typeof IntersectionObserver;
+}

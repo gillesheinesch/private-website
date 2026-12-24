@@ -6,7 +6,7 @@ describe("TypingHero", () => {
         render(<TypingHero />);
         expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Gilles Heinesch");
         expect(screen.getByText(/const flight = code\.takeoff\(\)/)).toBeInTheDocument();
-        expect(screen.getByText(/First Officer B737 · Software for pilots/)).toBeInTheDocument();
+        expect(screen.getByText(/Airline pilot · Software for pilots/)).toBeInTheDocument();
     });
 
     it("renders profile photo", () => {
@@ -14,7 +14,7 @@ describe("TypingHero", () => {
         expect(screen.getByRole("img", { name: "Gilles Heinesch" })).toBeInTheDocument();
     });
 
-    // Blinking caret uses bg-cyan-500; shell prefixes use text-cyan-500 (one per CODE_LINES row).
+    // Shell prefixes use text-cyan-500 (one per CODE_LINES row).
     it("renders > prefix for each code line", () => {
         const { container } = render(<TypingHero />);
         const prefixes = container.querySelectorAll(".font-mono .text-cyan-500");

@@ -8,7 +8,7 @@ test.describe("About page", () => {
 
     test("shows Experience section", async ({ page }) => {
         await page.goto("/about");
-        await expect(page.getByText(/Experience/)).toBeVisible();
+        await expect(page.getByRole("heading", { name: "Experience" })).toBeVisible();
     });
 
     test("has LinkedIn link", async ({ page }) => {
@@ -20,11 +20,11 @@ test.describe("About page", () => {
 
     test("mentions Luxair", async ({ page }) => {
         await page.goto("/about");
-        await expect(page.getByText(/Luxair/)).toBeVisible();
+        await expect(page.getByText(/Luxair/).first()).toBeVisible();
     });
 
-    test("mentions B737 first officer role", async ({ page }) => {
+    test("describes Gilles as an airline pilot", async ({ page }) => {
         await page.goto("/about");
-        await expect(page.getByText(/First Officer B737/)).toBeVisible();
+        await expect(page.getByText(/Airline pilot and software founder/)).toBeVisible();
     });
 });

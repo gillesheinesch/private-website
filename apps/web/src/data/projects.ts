@@ -1,6 +1,8 @@
 /** Single source of truth for projects — used by Projects page and landing terminal */
 
 export interface Project {
+  /** URL fragment on the Projects page (e.g. `/projects#pilotflows`) */
+  slug: string;
   title: string;
   tagline: string;
   description: string;
@@ -9,7 +11,7 @@ export interface Project {
   period: string;
   website: string;
   github: string;
-  /** Optional hero screenshot under `public/` (e.g. `/images/projects/foo.png`) */
+  /** Optional hero screenshot under `public/` (e.g. `/images/projects/foo.jpg`) */
   image?: string;
   /** "icon" renders the image as a centred app icon instead of a full-bleed screenshot */
   imageKind?: "screenshot" | "icon";
@@ -17,6 +19,7 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "pilotflows",
     title: "Pilotflows",
     tagline: "Aviation management platform",
     description:
@@ -26,9 +29,10 @@ export const projects: Project[] = [
     period: "Jan 2025 — Present",
     website: "https://pilotflows.com",
     github: "",
-    image: "/images/projects/pilotflows-hero.png",
+    image: "/images/projects/pilotflows-hero.jpg",
   },
   {
+    slug: "freschkescht",
     title: "FrëschKëscht S.à r.l.",
     tagline: "Luxembourgish gift boxes",
     description:
@@ -38,9 +42,10 @@ export const projects: Project[] = [
     period: "Oct 2019 — Jan 2025",
     website: "https://www.freschkescht.lu",
     github: "",
-    image: "/images/projects/freschkescht-hero.png",
+    image: "/images/projects/freschkescht-hero.jpg",
   },
   {
+    slug: "weconnect",
     title: "WeConnect S.à r.l.",
     tagline: "Student housing platform",
     description:
@@ -50,9 +55,10 @@ export const projects: Project[] = [
     period: "Sep 2022 — Jan 2025",
     website: "https://www.weconnect.lu",
     github: "",
-    image: "/images/projects/weconnect-hero.png",
+    image: "/images/projects/weconnect-hero.jpg",
   },
   {
+    slug: "dahindo",
     title: "Dahindo a.s.b.l.",
     tagline: "Fighting hunger, education access",
     description:
@@ -62,9 +68,10 @@ export const projects: Project[] = [
     period: "Oct 2022 — Present",
     website: "https://www.dahindo.com",
     github: "",
-    image: "/images/projects/dahindo-hero.png",
+    image: "/images/projects/dahindo-hero.jpg",
   },
   {
+    slug: "rosterx",
     title: "RosterX Web Application",
     tagline: "Flight crew calendar parser",
     description:

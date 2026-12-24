@@ -5,11 +5,11 @@
 
 export const profile = {
   name: "Gilles Heinesch",
-  tagline: "First Officer B737 · Co-Founder",
+  tagline: "Airline pilot and software founder",
   location: "Luxembourg",
   /** ICAO code of home airport — shown in the landing flight log */
   homeBase: "ELLX",
-  bio: "First Officer on the Boeing 737 at Luxair, after line flying on the Q400. By night I build software for pilots and flight crews — from aviation management platforms to roster parsers. I've co-founded several ventures across Luxembourg and beyond, always at the intersection of aviation and technology.",
+  bio: "I fly for an airline out of Luxembourg, and when I'm not flying I build software for pilots and flight crews, from aviation management platforms to roster parsers. I've co-founded several ventures in Luxembourg and beyond, most of them somewhere between aviation and technology.",
   linkedin: "https://www.linkedin.com/in/gillesheinesch/",
   github: "https://github.com/gillesheinesch",
 };
@@ -34,22 +34,12 @@ export const experience: {
   group: ExperienceGroup;
 }[] = [
   {
-    role: "First Officer B737",
+    role: "First Officer",
     company: "Luxair",
-    period: "Mar 2026 — Present",
+    period: "May 2024 — Present",
     location: "Luxembourg · On-site",
     employment: "Full-time",
-    description: "Flight operations at Luxembourg's flagship airline.",
-    url: "",
-    group: "flying",
-  },
-  {
-    role: "First Officer Q400",
-    company: "Luxair",
-    period: "May 2024 — Feb 2026",
-    location: "Luxembourg · On-site",
-    employment: "Full-time",
-    description: "Line operations on the Dash 8-Q400 fleet.",
+    description: "Airline pilot on scheduled passenger flights out of Luxembourg.",
     url: "",
     group: "flying",
   },

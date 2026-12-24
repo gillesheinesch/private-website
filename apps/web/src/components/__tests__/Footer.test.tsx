@@ -14,6 +14,11 @@ describe("Footer", () => {
     expect(link).toHaveAttribute("href", "/");
   });
 
+  it("links the RSS feed", () => {
+    render(<Footer />);
+    expect(screen.getByRole("link", { name: "RSS feed" })).toHaveAttribute("href", "/feed.xml");
+  });
+
   it("links LinkedIn and GitHub profiles in a new tab", () => {
     render(<Footer />);
     expect(screen.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", "https://www.linkedin.com/in/gillesheinesch/");

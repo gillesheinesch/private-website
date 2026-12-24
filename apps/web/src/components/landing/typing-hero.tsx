@@ -3,66 +3,77 @@
 import { profile } from "@/data/about";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import type { CSSProperties } from "react";
 
 /** Main headline uses the site body font (Geist Sans), not the terminal block below. */
 const DISPLAY_NAME = profile.name;
 
-/** Fake “shell” lines — monospace only here to keep the aviation × code vibe. */
-const CODE_LINES = ["const flight = code.takeoff();", "// First Officer B737 · Software for pilots"];
+/** Fake "shell" lines, typed out one after the other. Monospace only here to keep the aviation × code vibe. */
+const CODE_LINES = ["const flight = code.takeoff();", "// Airline pilot · Software for pilots"];
 
-/** Stagger after the title so the hero reads name first, then the playful code snippet. */
-const CODE_LINE_BASE_DELAY_S = 0.25;
-const CODE_LINE_STAGGER_S = 0.25;
+/** Typing starts once the photo and name have settled; each character takes TYPE_SPEED_S */
+const TYPE_START_S = 0.7;
+const TYPE_SPEED_S = 0.045;
+const LINE_PAUSE_S = 0.35;
+
+/** Start time and duration of each line's typing animation, so the lines type in sequence */
+const LINE_TIMINGS = CODE_LINES.reduce<{ delay: number; duration: number }[]>((acc, line) => {
+    const prev = acc[acc.length - 1];
+    const delay = prev ? prev.delay + prev.duration + LINE_PAUSE_S : TYPE_START_S;
+    return [...acc, { delay, duration: line.length * TYPE_SPEED_S }];
+}, []);
 
 export function TypingHero() {
     return (
-        <div className="flex flex-col items-center gap-3 text-center sm:gap-4">
+        <div className="flex flex-col items-center gap-3 text-center sm:gap-5">
             <motion.div
-                initial={{ opacity: 0, scale: 0.92 }}
+                initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5 }}
-                className="relative h-20 w-20 overflow-hidden rounded-full ring-2 ring-cyan-500/40 ring-offset-4 ring-offset-zinc-950 sm:h-24 sm:w-24"
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+                className="relative h-24 w-24 overflow-hidden rounded-full ring-2 ring-cyan-500/40 ring-offset-4 ring-offset-zinc-950 sm:h-28 sm:w-28"
             >
                 <Image
-                    src="/images/gillesheinesch.png"
+                    src="/images/gilles-heinesch.jpg"
                     alt={profile.name}
                     fill
-                    sizes="96px"
+                    sizes="112px"
                     priority
-                    className="object-cover object-[35%_30%]"
+                    className="object-cover"
                 />
             </motion.div>
 
             <motion.h1
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55 }}
-                className="inline-flex flex-wrap items-center justify-center gap-2 text-3xl font-semibold tracking-tight text-zinc-50 sm:text-4xl md:text-5xl"
+                transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+                className="text-4xl font-semibold tracking-tight text-zinc-50 sm:text-5xl md:text-6xl"
             >
-                <span>{DISPLAY_NAME}</span>
-                <motion.span
-                    aria-hidden
-                    className="inline-block h-[0.9em] w-0.5 translate-y-px bg-cyan-500 sm:h-[0.85em]"
-                    animate={{ opacity: [1, 0] }}
-                    transition={{ duration: 0.8, repeat: Infinity }}
-                />
+                {DISPLAY_NAME}
             </motion.h1>
 
+            {/* The full text is always in the HTML (for search engines and screen readers); CSS reveals it per character */}
             <div className="font-mono text-sm leading-relaxed text-zinc-200 sm:text-lg md:text-xl">
                 {CODE_LINES.map((line, i) => (
-                    <motion.div
-                        key={line}
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{
-                            delay: CODE_LINE_BASE_DELAY_S + i * CODE_LINE_STAGGER_S,
-                            duration: 0.5,
-                        }}
-                        className="flex items-center justify-center gap-2"
-                    >
-                        <span className="text-cyan-500">&gt;</span>
-                        <span>{line}</span>
-                    </motion.div>
+                    <div key={line} className="flex items-center justify-center gap-2">
+                        <span
+                            className="code-prompt text-cyan-500"
+                            style={{ animationDelay: `${LINE_TIMINGS[i]!.delay}s` }}
+                        >
+                            &gt;
+                        </span>
+                        <span
+                            className={i === CODE_LINES.length - 1 ? "typed-line typed-line-last" : "typed-line"}
+                            style={
+                                {
+                                    "--chars": line.length,
+                                    animationDuration: `${LINE_TIMINGS[i]!.duration}s, 0.8s`,
+                                    animationDelay: `${LINE_TIMINGS[i]!.delay}s, ${LINE_TIMINGS[i]!.delay}s`,
+                                } as CSSProperties
+                            }
+                        >
+                            {line}
+                        </span>
+                    </div>
                 ))}
             </div>
         </div>

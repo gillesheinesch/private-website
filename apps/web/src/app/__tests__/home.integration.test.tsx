@@ -5,7 +5,12 @@ describe("Home page (integration)", () => {
     it("renders hero name and monospace tag line", () => {
         render(<HomePage />);
         expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/Gilles Heinesch/);
-        expect(screen.getByText(/First Officer B737 · Software for pilots/)).toBeInTheDocument();
+        expect(screen.getByText(/Airline pilot · Software for pilots/)).toBeInTheDocument();
+    });
+
+    it("does not name an aircraft type", () => {
+        const { container } = render(<HomePage />);
+        expect(container).not.toHaveTextContent(/737|Boeing/);
     });
 
     it("renders typing line const flight = code.takeoff()", () => {

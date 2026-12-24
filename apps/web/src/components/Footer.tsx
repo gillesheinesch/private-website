@@ -1,5 +1,6 @@
 import { GitHubIcon, LinkedInIcon } from "@/components/brand-icons";
 import { profile } from "@/data/about";
+import { Rss } from "lucide-react";
 import Link from "next/link";
 
 const SOCIAL = [
@@ -31,7 +32,7 @@ export default function Footer() {
                             <a
                                 href={href}
                                 target="_blank"
-                                rel="noopener noreferrer"
+                                rel="me noopener noreferrer"
                                 aria-label={label}
                                 className="flex h-11 w-11 items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-zinc-800/50 hover:text-cyan-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
                             >
@@ -39,6 +40,15 @@ export default function Footer() {
                             </a>
                         </li>
                     ))}
+                    <li>
+                        <a
+                            href="/feed.xml"
+                            aria-label="RSS feed"
+                            className="flex h-11 w-11 items-center justify-center rounded-lg text-zinc-500 transition-colors hover:bg-zinc-800/50 hover:text-cyan-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
+                        >
+                            <Rss className="h-4 w-4" />
+                        </a>
+                    </li>
                 </ul>
             </div>
         </footer>

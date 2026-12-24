@@ -9,9 +9,10 @@ import { getAdjacentPosts, getAllSlugs, getPostBySlug, getReadingTimeMinutes } f
 import { formatDate } from "@/lib/date";
 import { Clock } from "lucide-react";
 import Link from "next/link";
+import { breadcrumbSchema, FEED_ALTERNATES, graph, PERSON_ID, PROFILE_IMAGE, SITE_URL, WEBSITE_ID } from "@/lib/site";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://heinesch.com";
 
 /** Generate static params for all blog slugs */
 export async function generateStaticParams() {
@@ -19,27 +20,35 @@ export async function generateStaticParams() {
     return slugs.map((slug) => ({ slug }));
 }
 
-/** SEO metadata per post — title, OG image, canonical, keywords from tags */
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+/** SEO metadata per post: title, description, canonical URL, article-type Open Graph data */
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
     const { slug } = await params;
     const post = getPostBySlug(slug);
-    if (!post) return { title: "Post not found" };
-    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://heinesch.com";
-    const canonicalUrl = `${baseUrl}/blog/${slug}`;
+    if (!post) return { title: "Post not found", robots: { index: false } };
 
+    const image = post.thumbnail || PROFILE_IMAGE.path;
     return {
         title: post.title,
         description: post.description,
         keywords: post.tags.length > 0 ? post.tags : undefined,
-        alternates: { canonical: `/blog/${slug}` },
+        authors: [{ name: "Gilles Heinesch", url: `${SITE_URL}/about` }],
+        alternates: { canonical: `/blog/${slug}`, types: FEED_ALTERNATES },
         openGraph: {
+            type: "article",
             title: post.title,
             description: post.description,
-            url: canonicalUrl,
-            images: post.thumbnail ? [{ url: post.thumbnail, alt: post.title }] : undefined,
+            url: `/blog/${slug}`,
+            publishedTime: new Date(post.date).toISOString(),
+            authors: [`${SITE_URL}/about`],
+            section: post.category,
+            tags: post.tags,
+            images: [{ url: image, alt: post.title }],
         },
         twitter: {
             card: "summary_large_image",
+            title: post.title,
+            description: post.description,
+            images: [image],
         },
     };
 }
@@ -51,23 +60,35 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
     const { prev, next } = getAdjacentPosts(slug);
     const readingTime = getReadingTimeMinutes(post.content);
-    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://heinesch.com";
-    const canonicalUrl = `${baseUrl}/blog/${slug}`;
+    const canonicalUrl = `${SITE_URL}/blog/${slug}`;
+    const published = new Date(post.date).toISOString();
 
-    /** Article schema for blog posts — improves search rich results */
-    const articleSchema = {
-        "@context": "https://schema.org",
-        "@type": "Article",
-        headline: post.title,
-        description: post.description,
-        datePublished: post.date,
-        author: {
-            "@type": "Person",
-            name: "Gilles Heinesch",
+    /** BlogPosting schema plus breadcrumbs, so search results can show date, author and trail */
+    const articleSchema = graph(
+        {
+            "@type": "BlogPosting",
+            "@id": `${canonicalUrl}#article`,
+            headline: post.title,
+            description: post.description,
+            datePublished: published,
+            dateModified: published,
+            inLanguage: "en",
+            author: { "@id": PERSON_ID },
+            publisher: { "@id": PERSON_ID },
+            isPartOf: { "@id": WEBSITE_ID },
+            mainEntityOfPage: canonicalUrl,
+            url: canonicalUrl,
+            image: new URL(post.thumbnail || PROFILE_IMAGE.path, SITE_URL).toString(),
+            ...(post.category ? { articleSection: post.category } : {}),
+            ...(post.tags.length > 0 ? { keywords: post.tags.join(", ") } : {}),
+            wordCount: post.content.trim().split(/\s+/).length,
         },
-        image: new URL(post.thumbnail || "/images/gillesheinesch.png", BASE_URL).toString(),
-        url: `${BASE_URL}/blog/${slug}`,
-    };
+        breadcrumbSchema([
+            ["Home", "/"],
+            ["Blog", "/blog"],
+            [post.title, `/blog/${slug}`],
+        ]),
+    );
 
     return (
         <>
@@ -93,7 +114,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                         {post.title}
                     </h1>
                     <div className="mt-2 flex flex-wrap items-center gap-2 text-zinc-400">
-                        <span>{formatDate(post.date)}</span>
+                        <time dateTime={post.date}>{formatDate(post.date)}</time>
                         <span className="text-zinc-600">·</span>
                         <span className="flex items-center gap-1">
                             <Clock className="h-3.5 w-3.5" />

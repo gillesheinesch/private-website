@@ -30,12 +30,15 @@ export default function ProjectsPage() {
             <div className="grid gap-4 sm:gap-6 sm:grid-cols-2">
                 {projects.map((project, i) => (
                     <motion.div
-                        key={project.title}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: Math.min(i, 4) * 0.04, duration: 0.35 }}
+                        key={project.slug}
+                        id={project.slug}
+                        className="scroll-mt-20"
+                        initial={{ opacity: 0, y: 24 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: "-60px" }}
+                        transition={{ delay: (i % 2) * 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                     >
-                        <Card className="group flex h-full flex-col border-zinc-800 bg-zinc-900/50 transition-all duration-300 hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/5">
+                        <Card className="group flex h-full flex-col border-zinc-800 bg-zinc-900/50 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/5">
                             <CardContent className="flex flex-1 flex-col p-4 sm:p-6">
                                 {project.image && (
                                     // Fixed 16:10 slot — screenshots/photos fill it, dimmed until hover so bright images

@@ -1,33 +1,53 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { MotionProvider } from "@/components/motion-provider";
+import { JsonLd } from "@/components/json-ld";
+import { FEED_ALTERNATES, graph, personSchema, PROFILE_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL, websiteSchema } from "@/lib/site";
 import "@/styles/globals.css";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import type { Metadata, Viewport } from "next";
 
-/** Base URL for absolute OG/Twitter links — use NEXT_PUBLIC_SITE_URL or fallback */
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://heinesch.com";
-
 export const metadata: Metadata = {
-    metadataBase: new URL(BASE_URL),
+    metadataBase: new URL(SITE_URL),
     title: {
-        default: "Gilles Heinesch",
+        default: "Gilles Heinesch | Airline pilot and software founder from Luxembourg",
         template: "%s | Gilles Heinesch",
     },
-    description:
-        "Gilles Heinesch — First Officer on the Boeing 737 at Luxair and co-founder of Pilotflows, building software for pilots and flight crews.",
-    keywords: ["Gilles Heinesch", "pilot", "First Officer", "Boeing 737", "Luxair", "Pilotflows", "aviation software", "Luxembourg"],
-    authors: [{ name: "Gilles Heinesch" }],
-    robots: { index: true, follow: true },
+    description: SITE_DESCRIPTION,
+    applicationName: SITE_NAME,
+    keywords: [
+        "Gilles Heinesch",
+        "airline pilot",
+        "Luxembourg",
+        "Pilotflows",
+        "aviation software",
+        "pilot logbook",
+        "RosterX",
+        "startup founder",
+    ],
+    authors: [{ name: SITE_NAME, url: SITE_URL }],
+    creator: SITE_NAME,
+    publisher: SITE_NAME,
+    robots: {
+        index: true,
+        follow: true,
+        googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+    },
+    alternates: {
+        types: FEED_ALTERNATES,
+    },
     icons: {
-        apple: "/images/gillesheinesch.png",
+        apple: PROFILE_IMAGE.path,
     },
     openGraph: {
         type: "website",
         url: "/",
-        siteName: "Gilles Heinesch",
-        images: [{ url: "/images/gillesheinesch.png", alt: "Gilles Heinesch" }],
+        siteName: SITE_NAME,
+        locale: "en_GB",
+        title: "Gilles Heinesch | Airline pilot and software founder from Luxembourg",
+        description: SITE_DESCRIPTION,
+        images: [{ url: PROFILE_IMAGE.path, width: PROFILE_IMAGE.width, height: PROFILE_IMAGE.height, alt: SITE_NAME }],
     },
     twitter: {
         card: "summary_large_image",
@@ -38,7 +58,7 @@ export const viewport: Viewport = {
     width: "device-width",
     initialScale: 1,
     maximumScale: 5,
-    themeColor: "#18181b",
+    themeColor: "#09090b",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -47,6 +67,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <body
                 className={`${GeistSans.variable} ${GeistMono.variable} min-h-screen bg-zinc-950 font-sans text-zinc-100 antialiased overflow-x-hidden`}
             >
+                {/* Site-wide structured data: who the site is about and what it is */}
+                <JsonLd data={graph(websiteSchema, personSchema)} />
                 <a
                     href="#main-content"
                     className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-cyan-600 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:outline-none focus:ring-2 focus:ring-cyan-400"

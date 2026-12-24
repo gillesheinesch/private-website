@@ -13,8 +13,7 @@ describe("About page (integration)", () => {
     render(<AboutPage />);
     expect(screen.getByText(/Experience/)).toBeInTheDocument();
     expect(screen.getAllByText(/Luxair/).length).toBeGreaterThan(0);
-    // Role line appears in hero + timeline — assert the intro blurb that is unique.
-    expect(screen.getByText(/First Officer B737 · Co-Founder/)).toBeInTheDocument();
+    expect(screen.getByText(/Airline pilot and software founder/)).toBeInTheDocument();
   });
 
   it("groups experience into Flying, Ventures and Earlier", () => {
@@ -23,6 +22,11 @@ describe("About page (integration)", () => {
       expect(screen.getByRole("heading", { level: 3, name: label })).toBeInTheDocument();
     }
     expect(screen.getByText(/GT FIDUCIAIRES/)).toBeInTheDocument();
+  });
+
+  it("does not name an aircraft type", () => {
+    const { container } = render(<AboutPage />);
+    expect(container).not.toHaveTextContent(/737|Boeing|Q400/);
   });
 
   it("has LinkedIn link", () => {

@@ -17,21 +17,25 @@ const LINKS = [
 export function Hero() {
     return (
         <section className="relative flex min-h-[55vh] flex-col items-center justify-center px-4 py-8 sm:min-h-[70vh] sm:px-6 sm:py-16 lg:px-8">
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                className="relative z-10 flex max-w-2xl flex-col items-center text-center"
-            >
+            <div
+                aria-hidden
+                className="hero-glow pointer-events-none absolute left-1/2 top-[8%] h-[34rem] w-[34rem] max-w-[140vw] rounded-full"
+            />
+            <div className="relative z-10 flex max-w-2xl flex-col items-center text-center">
                 <TypingHero />
-                <p className="mt-4 max-w-md text-center font-sans text-sm text-zinc-400 sm:mt-6 sm:text-base">
-                    I fly the Boeing 737 for Luxair and build software for pilots and flight crews. Explore my
-                    projects, read the blog, or say hi.
-                </p>
+                <motion.p
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.35, duration: 0.6 }}
+                    className="mt-5 max-w-md text-center font-sans text-base leading-relaxed text-zinc-400 sm:mt-7 sm:text-lg"
+                >
+                    I&apos;m an airline pilot from Luxembourg and I build software for pilots and flight crews.
+                    Explore my projects, read the blog, or say hi.
+                </motion.p>
                 <motion.div
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    transition={{ delay: 0.6 }}
+                    transition={{ delay: 0.5 }}
                     className="mt-6 flex flex-wrap justify-center gap-2 sm:mt-8 sm:gap-4"
                 >
                     {LINKS.map((link, i) => (
@@ -39,7 +43,7 @@ export function Hero() {
                             key={link.href}
                             initial={{ opacity: 0, y: 10 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.6 + i * 0.08 }}
+                            transition={{ delay: 0.5 + i * 0.08, duration: 0.5 }}
                         >
                             <Link
                                 href={link.href}
@@ -54,7 +58,7 @@ export function Hero() {
                         </motion.div>
                     ))}
                 </motion.div>
-            </motion.div>
+            </div>
         </section>
     );
 }

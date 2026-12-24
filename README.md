@@ -7,7 +7,7 @@ Personal portfolio and blog built with Next.js, Tailwind CSS, and markdown posts
 | Layer | Technology |
 |-------|------------|
 | Monorepo | pnpm (Node 22.22.3, pnpm 11.5.2) |
-| Web | Next.js 16, React 18, Tailwind 4 |
+| Web | Next.js 16, React 19, Tailwind 4 |
 
 ## Architecture
 
@@ -44,7 +44,8 @@ Or use helper scripts:
 ```
 
 - Web: http://localhost:3000
-- Blog posts live in `apps/web/blog/`
+- Blog posts live in `apps/web/blog/` (also published as an RSS feed at `/feed.xml`)
+- Site-wide SEO settings and structured data live in `apps/web/src/lib/site.ts`
 
 Stop dev server: `pnpm dev:stop`
 

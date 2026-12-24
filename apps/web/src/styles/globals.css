@@ -7,13 +7,6 @@
     --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-/* Responsive container padding - comfortable on all screen sizes */
-@layer utilities {
-    .container-padding {
-        @apply px-4 sm:px-6 lg:px-8;
-    }
-}
-
 /* Smooth scroll for anchor links */
 html {
     scroll-behavior: smooth;
@@ -102,5 +95,82 @@ main {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+    }
+}
+
+/*
+ * Landing hero: code lines type themselves out. The text is real content in the HTML;
+ * these rules only reveal it one monospace character at a time, with a caret on the line being typed.
+ */
+.typed-line {
+    display: inline-block;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 0;
+    border-right: 2px solid transparent;
+    animation-name: typed-reveal, typed-caret;
+    animation-timing-function: steps(var(--chars)), step-end;
+    animation-fill-mode: forwards, none;
+    /* The caret blinks while its line is typed, then leaves (the last line keeps it) */
+    animation-iteration-count: 1, 3;
+}
+
+.typed-line-last {
+    animation-iteration-count: 1, infinite;
+}
+
+.code-prompt {
+    opacity: 0;
+    animation: prompt-in 0.01s linear forwards;
+}
+
+@keyframes typed-reveal {
+    to {
+        width: calc(var(--chars) * 1ch);
+    }
+}
+
+@keyframes typed-caret {
+    0%,
+    100% {
+        border-right-color: rgb(6 182 212);
+    }
+    50% {
+        border-right-color: transparent;
+    }
+}
+
+@keyframes prompt-in {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Soft glow behind the landing hero that slowly breathes */
+.hero-glow {
+    background: radial-gradient(circle at center, rgb(6 182 212 / 0.14), transparent 62%);
+    animation: glow-breathe 9s ease-in-out infinite alternate;
+}
+
+@keyframes glow-breathe {
+    from {
+        opacity: 0.55;
+        transform: translate(-50%, 0) scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1.06);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-delay: 0s !important;
+    }
+
+    .hero-glow {
+        animation: none;
     }
 }

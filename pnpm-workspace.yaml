@@ -13,3 +13,4 @@ overrides:
   postcss-selector-parser@6: 6.1.6
   'glob@>=9.0.0 <14.0.2': ^14.0.6
   minimatch@10: ^11.0.9
+  'parse5@>=6.0.0 <8.1.1': ^8.1.1

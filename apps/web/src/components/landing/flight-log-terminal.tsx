@@ -1,9 +1,9 @@
 "use client";
 
 import { Card, CardContent } from "@/components/ui/card";
-import { experience, profile } from "@/data/about";
+import { profile } from "@/data/about";
 import { projects } from "@/data/projects";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -14,9 +14,6 @@ export interface LatestPost {
     date: string;
 }
 
-/** Current flying job = first experience entry whose role starts with "First Officer"/"Captain" */
-const currentFlying = experience.find((e) => /^(First Officer|Captain)/.test(e.role) && e.period.includes("Present"));
-
 interface Block {
     command: string;
     output: ReactNode[];
@@ -25,16 +22,14 @@ interface Block {
 function buildBlocks(latestPost: LatestPost | null): Block[] {
     const blocks: Block[] = [];
 
-    if (currentFlying) {
-        blocks.push({
-            command: "whoami",
-            output: [
-                <>
-                    <span className="text-emerald-400">{currentFlying.role}</span> · {currentFlying.company}
-                </>,
-            ],
-        });
-    }
+    blocks.push({
+        command: "whoami",
+        output: [
+            <>
+                <span className="text-emerald-400">{profile.tagline}</span>
+            </>,
+        ],
+    });
 
     blocks.push({
         command: "cat base.txt",
@@ -75,18 +70,31 @@ function buildBlocks(latestPost: LatestPost | null): Block[] {
 }
 
 /** Terminal-style flight log — synced from profile, projects and latest blog post */
+/** The card fades up once it scrolls into view, then its lines print one after another */
+const CARD: Variants = {
+    hidden: { opacity: 0, y: 24 },
+    shown: {
+        opacity: 1,
+        y: 0,
+        transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1], staggerChildren: 0.09, delayChildren: 0.25 },
+    },
+};
+
+const LINE: Variants = {
+    hidden: { opacity: 0, x: -8 },
+    shown: { opacity: 1, x: 0, transition: { duration: 0.3 } },
+};
+
 export function FlightLogTerminal({ latestPost = null }: { latestPost?: LatestPost | null }) {
     const blocks = buildBlocks(latestPost);
-    let line = 0;
-    const nextDelay = () => line++ * 0.05;
 
     return (
         <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.5 }}
-            className="container mx-auto max-w-4xl px-0 sm:px-4"
+            initial="hidden"
+            whileInView="shown"
+            viewport={{ once: true, margin: "-80px" }}
+            variants={CARD}
+            className="container mx-auto max-w-3xl px-0 sm:px-4"
         >
             <Card className="group overflow-hidden border-zinc-800 bg-zinc-900/80 backdrop-blur-sm transition-all duration-300 hover:border-cyan-500/20">
                 <div className="flex items-center justify-between border-b border-zinc-800 bg-zinc-900/90 px-3 py-2.5 sm:px-4">
@@ -107,34 +115,17 @@ export function FlightLogTerminal({ latestPost = null }: { latestPost?: LatestPo
                     <div className="space-y-3">
                         {blocks.map((block) => (
                             <div key={block.command} className="space-y-1">
-                                <motion.p
-                                    initial={{ opacity: 0 }}
-                                    whileInView={{ opacity: 1 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: nextDelay() }}
-                                >
+                                <motion.p variants={LINE}>
                                     <span className="text-cyan-400">$</span> {block.command}
                                 </motion.p>
                                 {block.output.map((out, i) => (
-                                    <motion.p
-                                        key={i}
-                                        initial={{ opacity: 0, x: -8 }}
-                                        whileInView={{ opacity: 1, x: 0 }}
-                                        viewport={{ once: true }}
-                                        transition={{ delay: nextDelay() }}
-                                        className="text-zinc-400"
-                                    >
+                                    <motion.p key={i} variants={LINE} className="text-zinc-400">
                                         {out}
                                     </motion.p>
                                 ))}
                             </div>
                         ))}
-                        <motion.p
-                            initial={{ opacity: 0 }}
-                            whileInView={{ opacity: 1 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: nextDelay() + 0.2 }}
-                        >
+                        <motion.p variants={LINE}>
                             <span className="text-cyan-400">$</span> <span className="animate-pulse">_</span>
                         </motion.p>
                     </div>

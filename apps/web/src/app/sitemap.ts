@@ -1,8 +1,9 @@
 import { getAllPosts } from "@/lib/blog";
+import { SITE_URL } from "@/lib/site";
 import type { MetadataRoute } from "next";
 
 /** Base URL for sitemap — use env or fallback to production */
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://heinesch.com";
+const BASE_URL = SITE_URL;
 
 /**
  * Generate sitemap.xml for SEO — static pages + dynamic blog posts
@@ -17,11 +18,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.7,
     }));
 
+    // Home and the blog index change when a post is published, so they carry the newest post's date
+    const latestPost = posts[0] ? new Date(posts[0].date) : new Date();
+
     const staticUrls: MetadataRoute.Sitemap = [
-        { url: BASE_URL, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },
+        { url: BASE_URL, lastModified: latestPost, changeFrequency: "monthly", priority: 1 },
         { url: `${BASE_URL}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
         { url: `${BASE_URL}/projects`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-        { url: `${BASE_URL}/blog`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.9 },
+        { url: `${BASE_URL}/blog`, lastModified: latestPost, changeFrequency: "weekly", priority: 0.9 },
     ];
 
     return [...staticUrls, ...blogUrls];

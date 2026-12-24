@@ -11,11 +11,11 @@ export function AuthorCard() {
         >
             <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-1 ring-cyan-500/40">
                 <Image
-                    src="/images/gillesheinesch.png"
+                    src="/images/gilles-heinesch.jpg"
                     alt=""
                     fill
                     sizes="56px"
-                    className="object-cover object-[35%_30%]"
+                    className="object-cover"
                 />
             </div>
             <div className="min-w-0">
@@ -27,8 +27,7 @@ export function AuthorCard() {
                     {profile.name}
                 </Link>
                 <p className="mt-1 text-sm leading-relaxed text-zinc-400">
-                    {profile.tagline}. Flying the Boeing 737 for Luxair and building software for pilots and flight
-                    crews.
+                    Airline pilot from Luxembourg, building software for pilots and flight crews.
                 </p>
             </div>
         </aside>
