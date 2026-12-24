@@ -16,7 +16,7 @@ describe("Blog page (integration)", () => {
         expect(posts.length).toBeGreaterThan(0);
         render(<BlogPage />);
         expect(screen.getByText(posts[0]!.title)).toBeInTheDocument();
-        expect(screen.getByText(/Read more/)).toBeInTheDocument();
+        expect(screen.getAllByText(/Read more/)).toHaveLength(posts.length);
     });
 
     it("links to post detail", () => {

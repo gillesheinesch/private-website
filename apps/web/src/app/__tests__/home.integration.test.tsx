@@ -1,5 +1,8 @@
+import { getAllPosts } from "@/lib/blog";
 import { render, screen } from "@testing-library/react";
 import HomePage from "../(home)/page";
+
+jest.mock("next/navigation", () => ({ useRouter: () => ({ push: jest.fn() }) }));
 
 describe("Home page (integration)", () => {
     it("renders hero name and monospace tag line", () => {
@@ -29,9 +32,13 @@ describe("Home page (integration)", () => {
         render(<HomePage />);
         expect(screen.getByText("Pilotflows")).toBeInTheDocument();
         expect(screen.getByText("RosterX Web Application")).toBeInTheDocument();
-        expect(screen.getByRole("link", { name: "Launch of Pilotflows" })).toHaveAttribute(
-            "href",
-            "/blog/2026-02-09",
-        );
+        const [latest] = getAllPosts();
+        expect(screen.getByRole("link", { name: latest!.title })).toHaveAttribute("href", `/blog/${latest!.slug}`);
+    });
+
+    it("renders the Now section", () => {
+        render(<HomePage />);
+        expect(screen.getByRole("heading", { level: 2, name: "Now" })).toBeInTheDocument();
+        expect(screen.getByText(/Flying the line/)).toBeInTheDocument();
     });
 });
