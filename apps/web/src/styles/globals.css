@@ -1,28 +1,22 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/*
- * Design tokens (Tailwind v4 CSS-first config).
- * The palette is borrowed from aeronautical charts: cool paper, navy ink,
- * chart blue for symbols and magenta for the active route.
- */
+/* Design tokens (Tailwind v4 CSS-first config): a plain white page, one serif, blue links */
 @theme inline {
-    --font-sans: var(--font-archivo), system-ui, sans-serif;
+    --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
     --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
-    --color-paper: #eef2f3;
-    --color-sheet: #fafcfc;
-    --color-ink: #10233a;
-    --color-ink-soft: #485b70;
-    --color-chart: #1d5a96;
-    --color-route: #b3127a;
-    --color-line: #c3ced6;
-    --color-terrain: #dbe4de;
+    --color-ink: #17191c;
+    --color-muted: #5c6370;
+    --color-rule: #e2e4e8;
+    --color-link: #1447c0;
+    --color-link-hover: #0c2f85;
+    --color-wash: #f4f5f7;
 }
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 1.5rem;
 }
 
 body {
@@ -36,35 +30,21 @@ main {
     flex: 1;
 }
 
-::selection {
-    background: var(--color-route);
-    color: var(--color-sheet);
-}
-
 :focus-visible {
-    outline: 2px solid var(--color-route);
-    outline-offset: 3px;
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
     border-radius: 2px;
 }
 
 @layer components {
-    /* Page gutter shared by header, footer and every page */
+    /* The single reading column shared by header, footer and every page */
     .page {
-        @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+        @apply mx-auto w-full max-w-[46rem] px-5 sm:px-6;
     }
 
-    /* Headlines use the condensed end of Archivo's width axis, like chart and placard lettering */
-    .display {
-        font-stretch: 66%;
-        font-weight: 700;
-        line-height: 0.96;
-        letter-spacing: -0.005em;
-        text-wrap: balance;
-    }
-
-    /* Inline text link: ink with a route-coloured underline that thickens on hover */
-    .text-link {
-        @apply font-medium text-ink underline decoration-route decoration-2 underline-offset-4 transition-[text-decoration-thickness,color] hover:text-route hover:decoration-[3px];
+    /* Ordinary underlined link */
+    .link {
+        @apply text-link underline decoration-1 underline-offset-[3px] hover:text-link-hover hover:decoration-2;
     }
 
     /* Figures that should line up in columns (dates, periods) */
@@ -73,41 +53,17 @@ main {
     }
 }
 
-/* Departure chart on the landing page: the route draws once, then each fix appears in order */
-.route-line {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: route-draw 2.4s cubic-bezier(0.45, 0, 0.2, 1) 0.2s forwards;
-}
-
-.route-fix {
-    opacity: 0;
-    animation: fix-in 0.4s ease-out forwards;
-}
-
-@keyframes route-draw {
-    to {
-        stroke-dashoffset: 0;
-    }
-}
-
-@keyframes fix-in {
-    to {
-        opacity: 1;
-    }
-}
-
-/* Syntax highlighting (rehype-highlight uses highlight.js) keeps a dark block on the light page */
+/* Syntax highlighting (rehype-highlight uses highlight.js) */
 .hljs {
-    @apply rounded-sm p-4 text-sm !bg-ink;
+    @apply rounded-md p-4 text-sm !bg-ink;
 }
 
 .prose pre {
-    @apply rounded-sm bg-ink text-sheet;
+    @apply rounded-md bg-ink text-white;
 }
 
 .prose :not(pre) > code {
-    @apply rounded-sm bg-terrain px-1.5 py-0.5 text-[0.9em] font-normal text-ink;
+    @apply rounded bg-wash px-1.5 py-0.5 text-[0.85em] font-normal text-ink;
 }
 
 .prose :not(pre) > code::before,
@@ -115,7 +71,6 @@ main {
     content: none;
 }
 
-/* Respect the OS "reduce motion" setting: animations jump straight to their end state */
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -125,7 +80,6 @@ main {
     *::before,
     *::after {
         animation-duration: 0.01ms !important;
-        animation-delay: 0s !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
     }

@@ -23,8 +23,8 @@ test.describe("About page", () => {
         await expect(page.getByText(/Luxair/).first()).toBeVisible();
     });
 
-    test("mentions B737 first officer role", async ({ page }) => {
+    test("describes Gilles as an airline pilot", async ({ page }) => {
         await page.goto("/about");
-        await expect(page.getByText(/First Officer B737/).first()).toBeVisible();
+        await expect(page.getByText(/Airline pilot and software founder/)).toBeVisible();
     });
 });

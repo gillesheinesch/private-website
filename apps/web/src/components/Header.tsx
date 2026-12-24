@@ -1,10 +1,8 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
 
 const NAV = [
     { name: "Home", href: "/" },
@@ -20,80 +18,36 @@ export function isActivePath(pathname: string | null, href: string): boolean {
     return pathname === href || pathname.startsWith(`${href}/`);
 }
 
+/** Site header: name and the four page links, always visible (no menu button needed for four links) */
 export default function Header() {
-    const [open, setOpen] = useState(false);
     const pathname = usePathname();
 
-    const closeMenu = useCallback(() => setOpen(false), []);
-
-    // Close the mobile menu on Escape
-    useEffect(() => {
-        const handleEscape = (e: KeyboardEvent) => {
-            if (e.key === "Escape") closeMenu();
-        };
-        window.addEventListener("keydown", handleEscape);
-        return () => window.removeEventListener("keydown", handleEscape);
-    }, [closeMenu]);
-
     return (
-        <header className="sticky top-0 z-50 w-full border-b border-ink bg-paper/95 backdrop-blur-sm supports-[padding:env(safe-area-inset-top)]:pt-[env(safe-area-inset-top)]">
-            <div className="page flex h-16 items-center justify-between">
-                <Link href="/" onClick={closeMenu} className="display flex min-h-11 items-center text-2xl">
-                    Gilles Heinesch
-                </Link>
-                <nav className="hidden items-center gap-8 md:flex" aria-label="Main">
+        <header className="page flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 pb-2 pt-6 sm:pt-10">
+            <Link href="/" className="py-2 text-lg font-semibold hover:text-link">
+                Gilles Heinesch
+            </Link>
+            <nav aria-label="Main">
+                <ul className="-mx-2 flex">
                     {NAV.map((item) => {
                         const active = isActivePath(pathname, item.href);
                         return (
-                            <Link
-                                key={item.name}
-                                href={item.href}
-                                aria-current={active ? "page" : undefined}
-                                className={cn(
-                                    "flex h-16 items-center border-b-[3px] pt-[3px] text-[0.95rem] font-medium transition-colors hover:text-route",
-                                    active ? "border-route text-ink" : "border-transparent text-ink-soft",
-                                )}
-                            >
-                                {item.name}
-                            </Link>
+                            <li key={item.name}>
+                                <Link
+                                    href={item.href}
+                                    aria-current={active ? "page" : undefined}
+                                    className={cn(
+                                        "inline-flex min-h-11 items-center px-2 underline-offset-[5px] hover:text-link hover:underline",
+                                        active ? "text-ink underline decoration-2" : "text-muted",
+                                    )}
+                                >
+                                    {item.name}
+                                </Link>
+                            </li>
                         );
                     })}
-                </nav>
-                <button
-                    type="button"
-                    className="-mr-2 flex h-11 w-11 items-center justify-center text-ink md:hidden"
-                    onClick={() => setOpen(!open)}
-                    aria-label={open ? "Close menu" : "Open menu"}
-                    aria-expanded={open}
-                    aria-controls="mobile-nav"
-                >
-                    {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-                </button>
-            </div>
-            {open && (
-                <nav id="mobile-nav" className="border-t border-line md:hidden" aria-label="Mobile">
-                    <ul className="page py-2">
-                        {NAV.map((item) => {
-                            const active = isActivePath(pathname, item.href);
-                            return (
-                                <li key={item.name} className="border-b border-line last:border-0">
-                                    <Link
-                                        href={item.href}
-                                        onClick={closeMenu}
-                                        aria-current={active ? "page" : undefined}
-                                        className={cn(
-                                            "display flex min-h-14 items-center text-3xl",
-                                            active ? "text-route" : "text-ink",
-                                        )}
-                                    >
-                                        {item.name}
-                                    </Link>
-                                </li>
-                            );
-                        })}
-                    </ul>
-                </nav>
-            )}
+                </ul>
+            </nav>
         </header>
     );
 }

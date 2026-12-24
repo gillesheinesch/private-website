@@ -8,7 +8,7 @@ test.describe("Navigation", () => {
 
     test("all main pages are reachable", async ({ page }) => {
         await page.goto("/");
-        await expect(page.getByRole("heading", { level: 1 })).toContainText("I fly the Boeing 737");
+        await expect(page.getByRole("heading", { level: 1 })).toContainText("Gilles Heinesch");
 
         await page.goto("/blog");
         await expect(page.getByRole("heading", { level: 1 })).toContainText("Blog");

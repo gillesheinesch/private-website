@@ -26,7 +26,7 @@ function ShareLink({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={label}
-            className="flex h-11 w-11 items-center justify-center border border-ink text-ink transition-colors hover:bg-ink hover:text-sheet"
+            className="flex h-10 w-10 items-center justify-center rounded-md border border-rule text-muted hover:border-ink hover:text-ink"
         >
             <Icon className="h-4 w-4" />
         </a>
@@ -57,7 +57,7 @@ export function SharePost({ url, title, description }: SharePostProps) {
 
     return (
         <div className="flex flex-wrap items-center gap-3">
-            <span className="text-ink-soft">Share this post</span>
+            <span className="text-muted">Share this post</span>
             <div className="flex items-center gap-2">
                 <ShareLink href={twitterHref} label="Share on X" icon={XIcon} />
                 <ShareLink href={linkedInHref} label="Share on LinkedIn" icon={LinkedInIcon} />
@@ -66,7 +66,7 @@ export function SharePost({ url, title, description }: SharePostProps) {
                     type="button"
                     onClick={copyLink}
                     aria-label={copied ? "Link copied" : "Copy link"}
-                    className="flex h-11 w-11 items-center justify-center border border-ink text-ink transition-colors hover:bg-ink hover:text-sheet"
+                    className="flex h-10 w-10 items-center justify-center rounded-md border border-rule text-muted hover:border-ink hover:text-ink"
                 >
                     {copied ? <Check className="h-4 w-4" /> : <Link2 className="h-4 w-4" />}
                 </button>

@@ -23,11 +23,6 @@ describe("Header", () => {
     expect(screen.getByRole("link", { name: /about/i })).toBeInTheDocument();
   });
 
-  it("has mobile menu button", () => {
-    render(<Header />);
-    expect(screen.getByRole("button", { name: /menu/i })).toBeInTheDocument();
-  });
-
   it("marks the current section with aria-current", () => {
     mockPathname.mockReturnValue("/blog/2026-02-09");
     render(<Header />);

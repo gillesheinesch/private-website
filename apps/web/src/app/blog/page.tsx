@@ -1,20 +1,25 @@
 import { BlogPostRow } from "@/components/blog/blog-post-row";
 import { getAllPosts, getPostsGroupedByYearMonth, getReadingTimeMinutes } from "@/lib/blog";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbSchema, FEED_ALTERNATES, graph, PERSON_ID, SITE_URL } from "@/lib/site";
 import type { Metadata } from "next";
-
-const SITE_TITLE = "Gilles Heinesch";
 
 /** Below this many posts a flat list reads better than year/month sections */
 const GROUP_THRESHOLD = 6;
 
+const DESCRIPTION =
+    "Blog by Gilles Heinesch, an airline pilot from Luxembourg: notes on flying, building aviation software such as Pilotflows, and running startups.";
+
 export const metadata: Metadata = {
     title: "Blog",
-    description: "Notes on flying, building aviation software, and startups by Gilles Heinesch.",
-    keywords: ["blog", "aviation", "pilot", "software", "startups", SITE_TITLE],
-    alternates: { canonical: "/blog" },
+    description: DESCRIPTION,
+    alternates: {
+        canonical: "/blog",
+        types: FEED_ALTERNATES,
+    },
     openGraph: {
-        title: `Blog | ${SITE_TITLE}`,
-        description: "Notes on flying, building aviation software, and startups by Gilles Heinesch.",
+        title: "Blog | Gilles Heinesch",
+        description: DESCRIPTION,
         url: "/blog",
     },
     twitter: {
@@ -26,30 +31,54 @@ export default function BlogPage() {
     const posts = getAllPosts();
     const groups = posts.length >= GROUP_THRESHOLD ? getPostsGroupedByYearMonth() : [];
 
+    /** Blog schema listing every post, plus breadcrumbs */
+    const blogSchema = graph(
+        {
+            "@type": "Blog",
+            "@id": `${SITE_URL}/blog#blog`,
+            url: `${SITE_URL}/blog`,
+            name: "Gilles Heinesch: Blog",
+            description: DESCRIPTION,
+            inLanguage: "en",
+            author: { "@id": PERSON_ID },
+            blogPost: posts.map((post) => ({
+                "@type": "BlogPosting",
+                headline: post.title,
+                description: post.description,
+                datePublished: post.date,
+                url: `${SITE_URL}/blog/${post.slug}`,
+                author: { "@id": PERSON_ID },
+            })),
+        },
+        breadcrumbSchema([
+            ["Home", "/"],
+            ["Blog", "/blog"],
+        ]),
+    );
+
     return (
-        <div className="page pt-10 sm:pt-16">
-            <header className="border-b-[1.5px] border-ink pb-8 sm:pb-10">
-                <h1 className="display text-[clamp(3.25rem,10vw,6.5rem)]">Blog</h1>
-                <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl">
-                    Notes on flying, building aviation software, and startups.
-                </p>
-            </header>
+        <div className="page pt-6 sm:pt-10">
+            <JsonLd data={blogSchema} />
+            <h1 className="text-4xl font-semibold leading-tight sm:text-5xl">Blog</h1>
+            <p className="mt-4 text-xl leading-relaxed text-muted">
+                Notes on flying, building aviation software, and startups.
+            </p>
 
             {posts.length === 0 ? (
-                <p className="py-10 text-lg text-ink-soft">Nothing published yet.</p>
+                <p className="mt-10 text-muted">Nothing published yet.</p>
             ) : groups.length === 0 ? (
-                <ul>
+                <ul className="mt-6">
                     {posts.map((post) => (
                         <BlogPostRow key={post.slug} post={post} readingTime={getReadingTimeMinutes(post.content)} />
                     ))}
                 </ul>
             ) : (
                 groups.map(({ year, yearLabel, months }) => (
-                    <section key={year} className="pt-10">
-                        <h2 className="display text-4xl text-chart sm:text-5xl">{yearLabel}</h2>
+                    <section key={year} className="mt-12">
+                        <h2 className="text-[1.75rem] font-semibold">{yearLabel}</h2>
                         {months.map(({ month, monthLabel, posts }) => (
-                            <div key={`${year}-${month}`} className="mt-6">
-                                <h3 className="border-b border-ink pb-2 text-lg font-semibold">{monthLabel}</h3>
+                            <div key={`${year}-${month}`} className="mt-4">
+                                <h3 className="border-b border-ink pb-1 text-lg font-semibold">{monthLabel}</h3>
                                 <ul>
                                     {posts.map((post) => (
                                         <BlogPostRow
